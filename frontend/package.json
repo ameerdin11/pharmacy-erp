@@ -1,0 +1,33 @@
+{
+  "name": "pharmacy-erp",
+  "version": "1.7.1",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.alshifa.pharmacyerp",
+    "productName": "Pharmacy ERP",
+    "files": [
+      "dist/index.html",
+      "dist/assets/**/*",
+      "dist/favicon.svg",
+      "dist/icons.svg",
+      "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend/dist/api_server.exe",
+        "to": "backend/api_server.exe"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
